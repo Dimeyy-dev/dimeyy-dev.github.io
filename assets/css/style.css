@@ -1,0 +1,16 @@
+:root {
+    --fond-sombre: #121212;
+    --texte-clair: #ffffff;
+    --texte-gris: #939393;
+    --accent: #ff6f61;
+
+}
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--texte-clair);
+    background-color: var(--fond-sombre);
+}
