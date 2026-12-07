@@ -1,38 +1,37 @@
 /* =========================================================
    PORTFOLIO — Mehdi Da Silva
-   Style inspiré de « Pixlo » : fond sombre, gros titres,
-   boutons en pilule, cartes projets simples.
+   Inspiré de « Pixlo » : un accueil plein écran en couleur,
+   puis une page blanche quadrillée de lignes fines, avec une
+   étiquette à gauche et le contenu à droite.
    ========================================================= */
 
 
 /* =========================================================
    1. RÉGLAGES — 🎨 CHANGE TES COULEURS ICI
-   Tout le site utilise ces variables : modifie une valeur,
-   tout le site suit.
+   Modifie une valeur : tout le site suit.
    ========================================================= */
 :root {
-    /* --- Couleurs (à choisir plus tard) --- */
-    --fond-sombre: #121212;      /* fond de la page */
-    --fond-carte: #1c1c1c;       /* fond des cartes, champs, blocs */
-    --bordure: #2c2c2c;          /* traits fins autour des cartes */
-    --texte-clair: #ffffff;      /* texte principal */
-    --texte-gris: #939393;       /* texte secondaire (contraste 6,1 sur le fond) */
-    --accent: #ff6f61;           /* ta couleur signature : boutons, détails */
-    --texte-sur-accent: #121212; /* texte posé SUR la couleur d'accent */
-
-    /* Emplacements d'images en attente */
-    --fond-emplacement: #242424;
+    /* --- Couleurs --- */
+    --fond: #ffffff;              /* fond de la page */
+    --fond-doux: #f1f1f1;         /* emplacements d'images en attente */
+    --texte: #0b0b0b;             /* texte principal */
+    --texte-gris: #6b6b6b;        /* texte secondaire (contraste 5,3 sur blanc) */
+    --ligne: #e6e6e6;             /* les fines lignes du quadrillage */
+    --accent: #ff6f61;            /* ta couleur : fond de l'accueil, boutons, points */
+    --texte-sur-accent: #0b0b0b;  /* texte posé sur l'accent.
+                                     Si ton accent est foncé, mets #ffffff */
+    --texte-accueil: #ffffff;     /* texte de l'accueil (sur l'accent ou ta photo) */
 
     /* --- Typo --- */
     --police: "Inter", system-ui, sans-serif;
 
-    /* --- Formes et espaces --- */
-    --arrondi-carte: 24px;
-    --arrondi-pilule: 999px;
+    /* --- Mise en page --- */
     --largeur-max: 1200px;
     --marge-page: clamp(1rem, 4vw, 2.5rem);
-    --espace-section: clamp(5rem, 10vw, 8rem);
-    --hauteur-header: 4.5rem;
+    --espace-section: clamp(4rem, 8vw, 6.5rem);
+    --colonne-etiquette: 14rem;
+    --arrondi: 4px;
+    --pilule: 999px;
 }
 
 
@@ -53,9 +52,9 @@ html {
 
 body {
     font-family: var(--police);
-    color: var(--texte-clair);
-    background-color: var(--fond-sombre);
-    line-height: 1.6;
+    color: var(--texte);
+    background-color: var(--fond);
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -77,602 +76,721 @@ ol {
 h1,
 h2,
 h3 {
+    font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.02em;
 }
 
-/* Contour visible quand on navigue au clavier (Tab) */
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--texte);
     outline-offset: 3px;
 }
 
 
 /* =========================================================
-   3. MISE EN PAGE GÉNÉRALE
-   ========================================================= */
-main > section {
-    width: min(100% - 2 * var(--marge-page), var(--largeur-max));
-    margin-inline: auto;
-    padding-block: var(--espace-section) 0;
-    /* le header fixe ne cache pas le titre quand on clique un lien du menu */
-    scroll-margin-top: var(--hauteur-header);
-}
-
-main > section > h2 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 800;
-    margin-bottom: 3rem;
-}
-
-
-/* =========================================================
-   4. BOUTONS
+   3. BOUTONS — pilule avec un petit rond à gauche
    ========================================================= */
 .bouton {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 0.9rem 1.6rem;
-    border-radius: var(--arrondi-pilule);
-    border: 1px solid transparent;
+    gap: 0.6rem;
+    padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+    border: none;
+    border-radius: var(--pilule);
     font: inherit;
+    font-size: 0.9rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: opacity 0.2s ease;
+}
+
+.bouton::before {
+    content: "↗";
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-size: 0.8rem;
 }
 
 .bouton:hover {
-    transform: translateY(-2px);
+    opacity: 0.85;
 }
 
-.bouton-principal {
+/* Blanc (en haut, sur l'accueil) */
+.bouton-clair {
+    background-color: #ffffff;
+    color: var(--texte);
+}
+
+.bouton-clair::before {
+    background-color: var(--texte);
+    color: #ffffff;
+}
+
+/* Couleur d'accent */
+.bouton-accent {
     background-color: var(--accent);
     color: var(--texte-sur-accent);
 }
 
-.bouton-secondaire {
-    background-color: var(--texte-clair);
-    color: var(--fond-sombre);
+.bouton-accent::before {
+    background-color: var(--fond);
+    color: var(--texte);
 }
 
-.bouton-secondaire:hover {
-    background-color: transparent;
-    color: var(--texte-clair);
-    border-color: var(--texte-clair);
+/* Noir */
+.bouton-sombre {
+    background-color: var(--texte);
+    color: var(--fond);
+}
+
+.bouton-sombre::before {
+    background-color: var(--fond);
+    color: var(--texte);
+}
+
+/* Lien « Voir le projet » : rond noir + texte */
+.lien-rond {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lien-rond::before {
+    content: "↗";
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--texte);
+    color: var(--fond);
+    font-size: 0.75rem;
+    transition: background-color 0.2s ease;
+}
+
+.lien-rond:hover::before {
+    background-color: var(--accent);
+    color: var(--texte-sur-accent);
 }
 
 
 /* =========================================================
-   5. HEADER (menu en haut)
+   4. HEADER — posé sur l'accueil, en blanc
    ========================================================= */
 .site-header {
-    position: sticky;
+    position: absolute;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 10;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    min-height: var(--hauteur-header);
-    padding-inline: var(--marge-page);
-    background-color: color-mix(in srgb, var(--fond-sombre) 85%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--bordure);
+    padding: 1.5rem var(--marge-page);
+    color: var(--texte-accueil);
 }
 
 .logo {
-    font-weight: 800;
-    font-size: 1.1rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
     white-space: nowrap;
 }
 
 .site-header nav ul {
     display: flex;
-    align-items: center;
-    gap: 0.25rem;
+    gap: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
 .site-header nav a {
-    display: block;
-    padding: 0.5rem 0.9rem;
-    border-radius: var(--arrondi-pilule);
-    font-size: 0.95rem;
-    color: var(--texte-gris);
-    transition: color 0.2s ease, background-color 0.2s ease;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
 }
 
 .site-header nav a:hover {
-    color: var(--texte-clair);
-    background-color: var(--fond-carte);
+    opacity: 1;
 }
 
-/* « Contact » en bouton pilule, comme « Contact Me » chez Pixlo */
-.site-header nav .nav-contact {
-    margin-left: 0.5rem;
-    background-color: var(--texte-clair);
-    color: var(--fond-sombre);
-    font-weight: 600;
-}
-
-.site-header nav .nav-contact:hover {
-    background-color: var(--accent);
-    color: var(--texte-sur-accent);
+.site-header .bouton {
+    justify-self: end;
 }
 
 
 /* =========================================================
-   6. ACCUEIL (hero)
+   5. ACCUEIL — plein écran, couleur ou photo
    ========================================================= */
-main > .hero {
+.hero {
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: calc(100svh - var(--hauteur-header) - 2rem);
-    margin-top: 1rem;
-    padding: clamp(1.5rem, 5vw, 4rem);
-    border-radius: var(--arrondi-carte);
+    min-height: 92svh;
+    padding: 8rem var(--marge-page) 6rem;
     overflow: hidden;
     isolation: isolate;
-    background-color: var(--fond-carte);
+    color: var(--texte-accueil);
+    /* Dégradé de fond : nuances de ta couleur d'accent,
+       plus sombre en haut à gauche, plus lumineux en haut à droite.
+       Ta photo (plus bas) se teinte avec ce dégradé. */
+    background:
+        radial-gradient(ellipse 70% 60% at 85% 10%,
+            color-mix(in srgb, var(--accent), #ffffff 35%) 0%,
+            transparent 70%),
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--accent), #000000 45%) 0%,
+            color-mix(in srgb, var(--accent), #000000 20%) 30%,
+            var(--accent) 60%,
+            color-mix(in srgb, var(--accent), #ffffff 15%) 100%);
 }
 
-/* Lueur de la couleur d'accent + assombrissement en bas pour la lisibilité */
-.hero::before {
+/* Dégradé PAR-DESSUS la photo :
+   1. un voile de couleur qui part du haut à gauche
+   2. un assombrissement progressif vers le bas (le texte reste lisible)
+   3. un fondu vers le blanc tout en bas, comme chez Pixlo */
+.hero::before,
+.hero::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-        linear-gradient(to top, var(--fond-sombre) 5%, transparent 65%),
-        radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%);
+    pointer-events: none;
 }
 
-/* --- Emplacement de ta photo --- */
+.hero::before {
+    background: linear-gradient(135deg,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 50%), transparent 30%) 0%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 30%), transparent 65%) 25%,
+        transparent 50%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 30%), transparent 60%) 80%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 40%), transparent 40%) 100%);
+}
+
+.hero::after {
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        transparent 35%,
+        rgb(0 0 0 / 0.08) 50%,
+        rgb(0 0 0 / 0.22) 64%,
+        rgb(0 0 0 / 0.38) 76%,
+        color-mix(in srgb, var(--fond), #000000 45%) 87%,
+        color-mix(in srgb, var(--fond), #000000 15%) 94%,
+        var(--fond) 100%);
+}
+
+/* --- Emplacement de ta photo ---
+   Ta photo passe en noir et blanc puis se teinte avec la couleur
+   d'accent (effet « duotone » de Pixlo). */
 .hero-photo {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 55%;
+    inset: 0;
     z-index: -2;
-    background-color: var(--fond-emplacement);
 }
 
 .hero-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 20%;
+    filter: grayscale(1) contrast(1.1);
+    mix-blend-mode: multiply;
 }
 
-/* Texte affiché tant qu'il n'y a pas de photo */
-.hero-photo:not(:has(img))::after {
-    content: "Ta photo ici";
+/* Repère affiché tant qu'il n'y a pas de photo */
+.hero-photo:not(:has(img))::before {
+    content: "Emplacement photo";
     position: absolute;
-    top: 2rem;
-    right: 2rem;
-    padding: 0.4rem 0.9rem;
-    border: 1px dashed var(--texte-gris);
-    border-radius: var(--arrondi-pilule);
-    font-size: 0.85rem;
-    color: var(--texte-gris);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.6;
 }
 
 .hero-contenu {
-    max-width: 52rem;
-}
-
-.hero-surtitre {
-    display: inline-block;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--arrondi-pilule);
-    background-color: color-mix(in srgb, var(--fond-sombre) 60%, transparent);
-    font-size: 0.9rem;
-    font-weight: 500;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2rem;
+    width: min(100%, var(--largeur-max));
+    margin-inline: auto;
 }
 
 .hero h1 {
-    font-size: clamp(3rem, 10vw, 7.5rem);
-    font-weight: 800;
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+    font-weight: 600;
     line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin-bottom: 1.75rem;
+    letter-spacing: -0.045em;
 }
 
-.hero-texte {
-    max-width: 36rem;
-    color: var(--texte-gris);
+.hero h1 span {
+    display: block;
+}
+
+.hero-cote {
+    max-width: 17rem;
+    padding-bottom: 0.6rem;
     font-size: 1.05rem;
-}
-
-.hero-texte p + p {
-    margin-top: 0.75rem;
-}
-
-.hero-dispo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 1.5rem;
     font-weight: 500;
-}
-
-/* Petit point « disponible » */
-.hero-dispo::before {
-    content: "";
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background-color: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.hero-boutons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
+    line-height: 1.35;
 }
 
 
 /* =========================================================
-   7. PROJETS
+   6. LA PAGE QUADRILLÉE
+   Une colonne étiquette à gauche, le contenu à droite,
+   séparés par des lignes fines.
    ========================================================= */
-.grille-projets {
+.page,
+.site-footer {
+    width: min(100% - 2 * var(--marge-page), var(--largeur-max));
+    margin-inline: auto;
+    border-inline: 1px solid var(--ligne);
+}
+
+.section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 2rem;
+    grid-template-columns: var(--colonne-etiquette) 1fr;
+    border-bottom: 1px solid var(--ligne);
+    scroll-margin-top: 1rem;
 }
 
-.carte-projet {
+.section > :first-child {
+    padding: var(--espace-section) 1.5rem;
+    border-right: 1px solid var(--ligne);
+}
+
+/* L'étiquette reste en haut, alignée avec le titre */
+.section > .etiquette {
+    align-items: flex-start;
+    padding-top: calc(var(--espace-section) + 0.9rem);
+}
+
+.section-contenu {
+    padding: var(--espace-section) clamp(1.5rem, 4vw, 3.5rem);
+    min-width: 0;
+}
+
+/* Petite étiquette « • PROJETS » */
+.etiquette {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
 }
 
-/* --- Emplacement de l'image du projet --- */
-.carte-image {
+.etiquette::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+/* Grand titre de section */
+.titre-section {
+    max-width: 18ch;
+    margin-bottom: 3rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.section-contenu h3 {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+
+/* =========================================================
+   7. PRÉSENTATION ET À PROPOS — gros texte
+   ========================================================= */
+.texte-intro,
+.texte-a-propos {
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--texte-gris);
+}
+
+.texte-intro {
+    max-width: 34ch;
+}
+
+.texte-a-propos p {
+    max-width: 40ch;
+}
+
+/* La première phrase en noir, le reste en gris */
+.texte-intro p:first-child,
+.texte-a-propos p:first-child {
+    color: var(--texte);
+}
+
+.texte-intro p + p,
+.texte-a-propos p + p {
+    margin-top: 1.1rem;
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+
+/* =========================================================
+   8. PROJETS — grandes images empilées
+   ========================================================= */
+.projet + .projet {
+    margin-top: 3.5rem;
+}
+
+.projet-image {
     position: relative;
-    aspect-ratio: 16 / 10;
-    margin-bottom: 1.25rem;
-    border-radius: var(--arrondi-carte);
+    aspect-ratio: 16 / 9;
+    border-radius: var(--arrondi);
     overflow: hidden;
-    background-color: var(--fond-emplacement);
+    background-color: var(--fond-doux);
 }
 
-.carte-image img {
+.projet-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.carte-projet:hover .carte-image img {
-    transform: scale(1.03);
 }
 
 /* Tant que l'image n'a pas de src : on la cache et on affiche un repère */
-.carte-image img:not([src]) {
+.projet-image img:not([src]) {
     visibility: hidden;
 }
 
-.carte-image:has(img:not([src]))::after {
-    content: "Image du projet à venir";
+.projet-image:has(img:not([src]))::after {
+    content: "Image du projet";
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-gris);
+}
+
+.projet-infos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: 1.1rem;
+}
+
+.projet-infos p {
+    max-width: 48ch;
+    margin-top: 0.3rem;
     font-size: 0.9rem;
     color: var(--texte-gris);
 }
 
-.carte-projet h3 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.carte-projet p {
-    color: var(--texte-gris);
-}
-
-.carte-projet .tags {
-    margin-top: 0.75rem;
-    font-size: 0.85rem;
+.projet-infos .tags {
+    font-size: 0.8rem;
     font-weight: 500;
-    color: var(--texte-clair);
-}
-
-.lien-projet {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    padding: 0.6rem 1.2rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--arrondi-pilule);
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.lien-projet::after {
-    content: "→";
-}
-
-.lien-projet:hover {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: var(--texte-sur-accent);
+    color: var(--texte);
 }
 
 
 /* =========================================================
-   8. COMPÉTENCES
+   9. COMPÉTENCES — deux listes à lignes fines
    ========================================================= */
 .grille-competences {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
 }
 
-.bloc-competences {
-    padding: 2rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--arrondi-carte);
-    background-color: var(--fond-carte);
+.grille-competences h3 {
+    margin-bottom: 1rem;
 }
 
-.bloc-competences h3 {
-    font-size: 1.25rem;
-    margin-bottom: 1.25rem;
-}
-
-.puces {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.puces li {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--bordure);
-    border-radius: var(--arrondi-pilule);
-    background-color: var(--fond-sombre);
+.liste-lignes li {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--ligne);
     font-size: 0.95rem;
 }
 
-
-/* =========================================================
-   9. PARCOURS (frise)
-   ========================================================= */
-.frise {
-    border-left: 1px solid var(--bordure);
-    margin-left: 0.4rem;
-}
-
-.frise li {
-    position: relative;
-    padding: 0 0 3rem 2rem;
-    max-width: 48rem;
-}
-
-/* Le point sur la ligne */
-.frise li::before {
-    content: "";
-    position: absolute;
-    left: -0.4rem;
-    top: 0.4rem;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
-    background-color: var(--accent);
-}
-
-.frise time {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-}
-
-.frise h3 {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.frise p {
-    color: var(--texte-gris);
-}
-
-.cv {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1rem;
-    padding: 2rem;
-    border-radius: var(--arrondi-carte);
-    background-color: var(--fond-carte);
-    border: 1px solid var(--bordure);
-}
-
-.cv h3 {
-    font-size: 1.5rem;
+.liste-lignes li:last-child {
+    border-bottom: 1px solid var(--ligne);
 }
 
 
 /* =========================================================
-   10. À PROPOS
+   10. PARCOURS — tableau comme « Awards » chez Pixlo
    ========================================================= */
-.texte-a-propos {
-    max-width: 48rem;
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    color: var(--texte-gris);
-}
-
-/* La première phrase en blanc pour accrocher l'œil */
-.texte-a-propos p:first-child {
-    color: var(--texte-clair);
-}
-
-.texte-a-propos p + p {
-    margin-top: 1.25rem;
-}
-
-
-/* =========================================================
-   11. CONTACT
-   ========================================================= */
-.contact-intro {
-    max-width: 36rem;
-    margin: -1.5rem 0 3rem;
-    font-size: 1.25rem;
-    color: var(--texte-gris);
-}
-
-.grille-contact {
+.tableau li {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 11rem 1fr 7rem;
+    grid-template-areas: "titre texte date";
     gap: 2rem;
-    align-items: start;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--ligne);
 }
 
-.bloc-formulaire,
-.bloc-liens {
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border: 1px solid var(--bordure);
-    border-radius: var(--arrondi-carte);
-    background-color: var(--fond-carte);
+.tableau li:last-child {
+    border-bottom: 1px solid var(--ligne);
 }
 
-.grille-contact h3 {
-    font-size: 1.35rem;
-    margin-bottom: 1.5rem;
+.tableau h3 {
+    grid-area: titre;
+    font-size: 0.95rem;
+}
+
+.tableau p {
+    grid-area: texte;
+    font-size: 0.9rem;
+    color: var(--texte-gris);
+}
+
+.tableau time {
+    grid-area: date;
+    justify-self: end;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ligne-cv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+
+/* =========================================================
+   11. CONTACT — comme le bas de page de Pixlo
+   ========================================================= */
+.contact-cote h3 {
+    margin: 3rem 0 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-gris);
+}
+
+.contact-cote li + li {
+    margin-top: 0.5rem;
+}
+
+.contact-cote a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.contact-cote a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-tete {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+/* --- Emplacement petite photo --- */
+.contact-photo {
+    flex-shrink: 0;
+    width: clamp(4.5rem, 9vw, 7rem);
+    aspect-ratio: 3 / 4;
+    border-radius: var(--arrondi);
+    overflow: hidden;
+    background-color: var(--fond-doux);
+}
+
+.contact-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titre-contact {
+    max-width: 20ch;
+    text-wrap: balance;
+    font-size: clamp(1.9rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.section-contenu > h3 {
+    margin: 4rem 0 1.5rem;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 2rem;
+}
+
+.champ-large {
+    grid-column: 1 / -1;
 }
 
 label {
-    margin-bottom: 0.4rem;
-    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
     font-weight: 500;
+    color: var(--texte-gris);
 }
 
 input,
 textarea {
-    margin-bottom: 1.25rem;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
-    background-color: var(--fond-sombre);
-    color: var(--texte-clair);
+    width: 100%;
+    padding: 0.6rem 0;
+    border: none;
+    border-bottom: 1px solid var(--ligne);
+    border-radius: 0;
+    background: transparent;
+    color: var(--texte);
     font: inherit;
     transition: border-color 0.2s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--texte-gris);
+    color: #a3a3a3;
 }
 
 input:focus,
 textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-bottom-color: var(--texte);
 }
 
 textarea {
-    min-height: 9rem;
+    min-height: 7rem;
     resize: vertical;
 }
 
 form .bouton {
-    align-self: flex-start;
-}
-
-.bloc-liens li + li {
-    margin-top: 0.75rem;
-}
-
-.bloc-liens a {
-    display: inline-block;
-    color: var(--texte-gris);
-    word-break: break-word;
-    transition: color 0.2s ease;
-}
-
-.bloc-liens a:hover {
-    color: var(--accent);
+    grid-column: 1 / -1;
+    justify-self: start;
 }
 
 
 /* =========================================================
    12. FOOTER
    ========================================================= */
-footer {
-    width: min(100% - 2 * var(--marge-page), var(--largeur-max));
-    margin: var(--espace-section) auto 0;
-    padding-block: 2rem;
-    border-top: 1px solid var(--bordure);
-    font-size: 0.9rem;
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.75rem 1.5rem 2.5rem;
+    font-size: 0.8rem;
     color: var(--texte-gris);
 }
 
+.site-footer a:hover {
+    color: var(--texte);
+}
+
 
 /* =========================================================
-   13. TÉLÉPHONE ET TABLETTE
+   13. TABLETTE ET TÉLÉPHONE
    ========================================================= */
-@media (max-width: 820px) {
+@media (max-width: 900px) {
     :root {
-        --hauteur-header: 6.25rem; /* le header est plus haut sur 2 lignes */
+        --colonne-etiquette: 10rem;
     }
 
-    /* Le menu passe sous le logo et défile de côté si besoin */
+    .tableau li {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "titre date"
+            "texte texte";
+        gap: 0.5rem 1rem;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Header : logo + bouton en haut, menu en dessous */
     .site-header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo bouton"
+            "nav nav";
+        row-gap: 1.25rem;
+    }
+
+    .logo { grid-area: logo; }
+    .site-header .bouton { grid-area: bouton; }
+    .site-header nav { grid-area: nav; overflow-x: auto; scrollbar-width: none; }
+
+    .site-header nav ul {
+        gap: 1.25rem;
+        white-space: nowrap;
+    }
+
+    .hero-contenu {
+        grid-template-columns: 1fr;
+    }
+
+    /* Une seule colonne : l'étiquette passe au-dessus */
+    .section {
+        grid-template-columns: 1fr;
+    }
+
+    .section > :first-child {
+        padding: 3rem 1.25rem 0;
+        border-right: none;
+    }
+
+    .section-contenu {
+        padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    /* Contact : on garde l'étiquette et les liens en haut */
+    .contact-cote {
+        padding-bottom: 0;
+    }
+
+    .projet-infos {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .grille-competences,
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .ligne-cv {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.25rem;
-        padding-block: 0.75rem;
-    }
-
-    .site-header nav {
-        width: 100%;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .site-header nav a {
-        white-space: nowrap;
-        padding-inline: 0.75rem;
-    }
-
-    .site-header nav li:first-child a {
-        padding-left: 0;
-    }
-
-    /* La photo prend tout le fond de l'accueil */
-    .hero-photo {
-        width: 100%;
-    }
-
-    .grille-contact {
-        grid-template-columns: 1fr;
     }
 }
 
 
 /* =========================================================
-   14. CONFORT : moins d'animations si l'utilisateur l'a demandé
+   14. CONFORT : moins d'animations si demandé
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
     html {

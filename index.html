@@ -13,15 +13,15 @@
     <body>
         <header class="site-header">
             <a href="#accueil" class="logo">Mehdi Da Silva</a>
-           <nav>
+            <nav>
                 <ul>
                     <li><a href="#projets">Projets</a></li>
                     <li><a href="#competences">Compétences</a></li>
                     <li><a href="#parcours">Parcours</a></li>
                     <li><a href="#a-propos">À propos</a></li>
-                    <li><a href="#contact" class="nav-contact">Contact</a></li>
                 </ul>
-           </nav>
+            </nav>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
         </header>
         <main>
             <section id="accueil" class="hero">
@@ -30,119 +30,132 @@
                          <img src="assets/img/ta-photo.jpg" alt="Photo de Mehdi Da Silva"> -->
                 </div>
                 <div class="hero-contenu">
-                    <p class="hero-surtitre">Développeur web junior</p>
-                    <h1>Mehdi Da Silva</h1>
-                    <div class="hero-texte">
-                        <p>J’apprends le développement web en autodidacte, en construisant de vrais projets. Je crée des sites et des applications simples à utiliser, rapides et soignés.</p>
-                        <p>Même si l’IA peut aujourd’hui tout générer, je préfère comprendre ce que je construis plutôt que de m’en remettre entièrement à elle.</p>
-                    </div>
-                    <p class="hero-dispo">Ouvert aux CDI et aux missions freelance.</p>
-                    <div class="hero-boutons">
-                        <a href="#projets" class="bouton bouton-principal">Voir mes projets</a>
-                        <a href="#contact" class="bouton bouton-secondaire">Me contacter</a>
+                    <h1>Mehdi <span>Da Silva</span></h1>
+                    <div class="hero-cote">
+                        <p>Développeur web junior.</p>
+                        <p>Ouvert aux CDI et aux missions freelance.</p>
                     </div>
                 </div>
             </section>
-            <section id="projets">
-                <h2>Projets</h2>
-                <div class="grille-projets">
-                    <article class="carte-projet">
-                        <div class="carte-image">
-                            <img alt="Mon portfolio "> <!--a finir : ajoute src="assets/img/..."-->
+
+            <div class="page">
+                <section id="presentation" class="section">
+                    <h2 class="etiquette">Présentation</h2>
+                    <div class="section-contenu">
+                        <div class="texte-intro">
+                            <p>J’apprends le développement web en autodidacte, en construisant de vrais projets. Je crée des sites et des applications simples à utiliser, rapides et soignés.</p>
+                            <p>Même si l’IA peut aujourd’hui tout générer, je préfère comprendre ce que je construis plutôt que de m’en remettre entièrement à elle.</p>
                         </div>
-                        <h3>Portfolio</h3>
-                        <p>Mon portfolio, codé en HTML, CSS et JavaScript.</p>
-                        <p class="tags">HTML · CSS · JavaScript</p>
-                        <a href="projets/index.html" class="lien-projet">Voir le projet</a> <!--a finir-->
-                    </article>
-                    <article class="carte-projet">
-                        <div class="carte-image">
-                            <img alt="Page d'accueil de mon application"> <!--a finir : ajoute src="assets/img/..."-->
+                        <div class="boutons">
+                            <a href="#projets" class="bouton bouton-accent">Voir mes projets</a>
+                            <a href="#contact" class="bouton bouton-sombre">Me contacter</a>
                         </div>
-                        <h3>Camino bons plans</h3>
-                        <p>Une application qui regroupe tous les bons plans vestimentaires mis en ligne sur twitter par @CaminoTV.</p>
-                        <p class="tags">TypeScript · JavaScript · React Native · Expo</p>
-                        <a href="projets/camino-bons-plans.html" class="lien-projet">Voir le projet</a> <!--a finir-->
-                    </article>
-                </div>
-            </section>
-            <section id="competences">
-                <h2>Compétences</h2>
-                <div class="grille-competences">
-                    <div class="bloc-competences">
-                        <h3>Je maîtrise</h3>
-                        <ul class="puces">
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>Shopify</li>
-                            <li>SEO</li>
-                            <li>Google Ads</li>
-                        </ul>
                     </div>
-                    <div class="bloc-competences">
-                        <h3>J'apprends</h3>
-                        <ul class="puces">
-                            <li>JavaScript</li>
-                            <li>TypeScript</li>
-                            <li>React Native</li>
-                            <li>Expo</li>
-                            <li>Git</li>
-                        </ul>
+                </section>
+
+                <section id="projets" class="section">
+                    <h2 class="etiquette">Projets</h2>
+                    <div class="section-contenu">
+                        <p class="titre-section">Une sélection de mes projets.</p> <!-- titre proposé, modifiable -->
+                        <article class="projet">
+                            <div class="projet-image">
+                                <img alt="Mon portfolio "> <!--a finir : ajoute src="assets/img/..."-->
+                            </div>
+                            <div class="projet-infos">
+                                <div>
+                                    <h3>Portfolio</h3>
+                                    <p>Mon portfolio, codé en HTML, CSS et JavaScript.</p>
+                                    <p class="tags">HTML · CSS · JavaScript</p>
+                                </div>
+                                <a href="projets/index.html" class="lien-rond">Voir le projet</a> <!--a finir-->
+                            </div>
+                        </article>
+                        <article class="projet">
+                            <div class="projet-image">
+                                <img alt="Page d'accueil de mon application"> <!--a finir : ajoute src="assets/img/..."-->
+                            </div>
+                            <div class="projet-infos">
+                                <div>
+                                    <h3>Camino bons plans</h3>
+                                    <p>Une application qui regroupe tous les bons plans vestimentaires mis en ligne sur twitter par @CaminoTV.</p>
+                                    <p class="tags">TypeScript · JavaScript · React Native · Expo</p>
+                                </div>
+                                <a href="projets/camino-bons-plans.html" class="lien-rond">Voir le projet</a> <!--a finir-->
+                            </div>
+                        </article>
                     </div>
-                </div>
-            </section>
-            <section id="parcours">
-                <h2>Parcours</h2>
-                <ol class="frise">
-                    <li>
-                        <time datetime="2026-08">Août 2026</time>
-                        <h3>Boutique Shopify</h3>
-                        <p>J'ai recherché des produits, j'ai créé la boutique Shopify en partant du thème de base Dawn, amélioré le SEO pour le référencement Google, lancé des pubs sur Google Ads, analysé le trafic, mes ventes ainsi que le résultat des pubs et j'ai connecté les fournisseurs à la boutique. </p>
-                    </li>
-                    <li>
-                        <time datetime="2026-10">Octobre 2026</time>
-                        <h3>Camino bons plans</h3>
-                        <p>J'ai créé l'application avec Expo en React Native en vibecoding sur Claude code, j'ai supervisé la création du design et j'ai connecté le compte twitter à l'appli pour récupérer automatiquement les nouveaux bons plans à chaque lancement de l'appli. </p>
-                    </li>
-                    <li>
-                        <time datetime="2026-10">Octobre 2026</time>
-                        <h3>Portfolio</h3>
-                        <p>J'ai créé un site web en HTML ainsi que le design en CSS</p>
-                    </li>
-                </ol>
-                <div class="cv">
-                    <h3>Mon CV</h3>
-                    <a href="assets/cv.pdf" download class="bouton bouton-principal">Télécharger le CV</a> <!--A finir-->
-                </div>
-            </section>
-            <section id="a-propos">
-                <h2>À propos</h2>
-                <div class="texte-a-propos">
-                    <p>J'ai découvert le code lors de ma première année de fac d'informatique. C'était en plein confinement, et les cours à distance ne m'ont pas permis d'aller au bout ni de voir tout ce que le développement pouvait offrir. J'y suis revenu en autodidacte, et cette fois par envie.</p>
-                    <p>Ce qui me plaît, c'est de partir d'une idée et d'en faire quelque chose de concret, que les gens peuvent utiliser.</p>
-                    <p>Je cherche un CDI ou des missions freelance, de préférence dans une entreprise jeune ou un projet qui démarre. J'aime l'idée d'arriver tôt et de grandir avec l'équipe.</p>
-                    <p>En dehors du code, les vêtements me passionnent (c'est d'ailleurs ce qui m'a donné l'idée de Camino bons plans). J'aime aussi cuisiner, et je ne dis jamais non à une bonne série.</p>
-                </div>
-            </section>
-            <section id="contact">
-                <h2>Contact</h2>
-                <p class="contact-intro">Un projet, une proposition ou des questions ? Parlons-en.</p>
-                <div class="grille-contact">
-                    <div class="bloc-formulaire">
-                        <h3>Me contacter</h3>
-                        <form> <!--A finir-->
-                            <label for="name">Nom</label>
-                            <input type="text" id="name" name="nom" required placeholder="Votre nom">
-                            <label for="first-name">Prénom</label>
-                            <input type="text" id="first-name" name="prenom" required placeholder="Votre prénom">
-                            <label for="mail">Mail</label>
-                            <input type="email" id="mail" name="mail" required placeholder="exemple@domaine.com">
-                            <label for="message">De quoi avez-vous besoin ?</label>
-                            <textarea id="message" name="message" required placeholder="Votre message"></textarea>
-                            <button type="submit" class="bouton bouton-principal">Envoyer</button>
-                        </form>
+                </section>
+
+                <section id="competences" class="section">
+                    <h2 class="etiquette">Compétences</h2>
+                    <div class="section-contenu">
+                        <p class="titre-section">Ce que je sais faire.</p> <!-- titre proposé, modifiable -->
+                        <div class="grille-competences">
+                            <div>
+                                <h3>Je maîtrise</h3>
+                                <ul class="liste-lignes">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>Shopify</li>
+                                    <li>SEO</li>
+                                    <li>Google Ads</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>J'apprends</h3>
+                                <ul class="liste-lignes">
+                                    <li>JavaScript</li>
+                                    <li>TypeScript</li>
+                                    <li>React Native</li>
+                                    <li>Expo</li>
+                                    <li>Git</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
-                    <div class="bloc-liens">
+                </section>
+
+                <section id="parcours" class="section">
+                    <h2 class="etiquette">Parcours</h2>
+                    <div class="section-contenu">
+                        <p class="titre-section">Mon parcours, étape par étape.</p> <!-- titre proposé, modifiable -->
+                        <ol class="tableau">
+                            <li>
+                                <time datetime="2026-08">Août 2026</time>
+                                <h3>Boutique Shopify</h3>
+                                <p>J'ai recherché des produits, j'ai créé la boutique Shopify en partant du thème de base Dawn, amélioré le SEO pour le référencement Google, lancé des pubs sur Google Ads, analysé le trafic, mes ventes ainsi que le résultat des pubs et j'ai connecté les fournisseurs à la boutique. </p>
+                            </li>
+                            <li>
+                                <time datetime="2026-10">Octobre 2026</time>
+                                <h3>Camino bons plans</h3>
+                                <p>J'ai créé l'application avec Expo en React Native en vibecoding sur Claude code, j'ai supervisé la création du design et j'ai connecté le compte twitter à l'appli pour récupérer automatiquement les nouveaux bons plans à chaque lancement de l'appli. </p>
+                            </li>
+                            <li>
+                                <time datetime="2026-10">Octobre 2026</time>
+                                <h3>Portfolio</h3>
+                                <p>J'ai créé un site web en HTML ainsi que le design en CSS</p>
+                            </li>
+                        </ol>
+                        <div class="ligne-cv">
+                            <h3>Mon CV</h3>
+                            <a href="assets/cv.pdf" download class="bouton bouton-accent">Télécharger le CV</a> <!--A finir-->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="a-propos" class="section">
+                    <h2 class="etiquette">À propos</h2>
+                    <div class="section-contenu texte-a-propos">
+                        <p>J'ai découvert le code lors de ma première année de fac d'informatique. C'était en plein confinement, et les cours à distance ne m'ont pas permis d'aller au bout ni de voir tout ce que le développement pouvait offrir. J'y suis revenu en autodidacte, et cette fois par envie.</p>
+                        <p>Ce qui me plaît, c'est de partir d'une idée et d'en faire quelque chose de concret, que les gens peuvent utiliser.</p>
+                        <p>Je cherche un CDI ou des missions freelance, de préférence dans une entreprise jeune ou un projet qui démarre. J'aime l'idée d'arriver tôt et de grandir avec l'équipe.</p>
+                        <p>En dehors du code, les vêtements me passionnent (c'est d'ailleurs ce qui m'a donné l'idée de Camino bons plans). J'aime aussi cuisiner, et je ne dis jamais non à une bonne série.</p>
+                    </div>
+                </section>
+
+                <section id="contact" class="section">
+                    <div class="contact-cote">
+                        <h2 class="etiquette">Contact</h2>
                         <h3>Autres liens de contact</h3>
                         <ul>
                             <li><a href="mailto:mehdidasilva.business@gmail.com">mehdidasilva.business@gmail.com</a></li>
@@ -150,11 +163,41 @@
                             <li><a href="https://www.linkedin.com/in/mehdi-da-silva-2b1261453/" target="_blank">LinkedIn</a></li>
                         </ul>
                     </div>
-                </div>
-            </section>
+                    <div class="section-contenu">
+                        <div class="contact-tete">
+                            <div class="contact-photo">
+                                <!-- EMPLACEMENT PHOTO (petite) : remplace ce commentaire par
+                                     <img src="assets/img/ta-photo.jpg" alt=""> -->
+                            </div>
+                            <p class="titre-contact">Un projet, une proposition ou des questions ? Parlons-en.</p>
+                        </div>
+                        <h3>Me contacter</h3>
+                        <form> <!--A finir-->
+                            <div class="champ">
+                                <label for="name">Nom</label>
+                                <input type="text" id="name" name="nom" required placeholder="Votre nom">
+                            </div>
+                            <div class="champ">
+                                <label for="first-name">Prénom</label>
+                                <input type="text" id="first-name" name="prenom" required placeholder="Votre prénom">
+                            </div>
+                            <div class="champ champ-large">
+                                <label for="mail">Mail</label>
+                                <input type="email" id="mail" name="mail" required placeholder="exemple@domaine.com">
+                            </div>
+                            <div class="champ champ-large">
+                                <label for="message">De quoi avez-vous besoin ?</label>
+                                <textarea id="message" name="message" required placeholder="Votre message"></textarea>
+                            </div>
+                            <button type="submit" class="bouton bouton-accent">Envoyer</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
         </main>
-        <footer>
+        <footer class="site-footer">
             <p>© 2026 Mehdi Da Silva</p>
+            <a href="#accueil">Haut de page ↑</a>
         </footer>
         <script src="assets/js/main.js"></script>
     </body>
