@@ -12,15 +12,18 @@
    ========================================================= */
 :root {
     /* --- Couleurs --- */
-    --fond: #ffffff;              /* fond de la page */
-    --fond-doux: #f1f1f1;         /* emplacements d'images en attente */
-    --texte: #0b0b0b;             /* texte principal */
-    --texte-gris: #6b6b6b;        /* texte secondaire (contraste 5,3 sur blanc) */
-    --ligne: #e6e6e6;             /* les fines lignes du quadrillage */
-    --accent: #ff6f61;            /* ta couleur : fond de l'accueil, boutons, points */
-    --texte-sur-accent: #0b0b0b;  /* texte posé sur l'accent.
+    --fond: #0B0B0B;              /* fond de la page */
+    --fond-doux: #1A1816;         /* emplacements d'images en attente */
+    --texte: #F8F1E7;             /* texte principal */
+    --texte-gris: #949494;        /* texte secondaire (contraste 7 sur le fond) */
+    --ligne: #2B2925;             /* les fines lignes du quadrillage */
+    --accent: #5B0F18;            /* ta couleur : fond de l'accueil, boutons */
+    --accent-vif: #C8323F;        /* version plus claire de l'accent pour les PETITS
+                                     détails sur le fond noir (points, survols) :
+                                     le bordeaux foncé y serait invisible */
+    --texte-sur-accent: #FFFFFF;  /* texte posé sur l'accent.
                                      Si ton accent est foncé, mets #ffffff */
-    --texte-accueil: #ffffff;     /* texte de l'accueil (sur l'accent ou ta photo) */
+    --texte-accueil: #F8F1E7;     /* texte de l'accueil (sur l'accent ou ta photo) */
 
     /* --- Typo --- */
     --police: "Inter", system-ui, sans-serif;
@@ -120,13 +123,13 @@ h3 {
 
 /* Blanc (en haut, sur l'accueil) */
 .bouton-clair {
-    background-color: #ffffff;
-    color: var(--texte);
+    background-color: var(--texte-accueil);
+    color: var(--fond);
 }
 
 .bouton-clair::before {
-    background-color: var(--texte);
-    color: #ffffff;
+    background-color: var(--accent);
+    color: var(--texte-sur-accent);
 }
 
 /* Couleur d'accent */
@@ -175,7 +178,7 @@ h3 {
 }
 
 .lien-rond:hover::before {
-    background-color: var(--accent);
+    background-color: var(--accent-vif);
     color: var(--texte-sur-accent);
 }
 
@@ -265,11 +268,11 @@ h3 {
 
 .hero::before {
     background: linear-gradient(135deg,
-        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 50%), transparent 30%) 0%,
-        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 30%), transparent 65%) 25%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 50%), transparent 30%) 0%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 30%), transparent 65%) 25%,
         transparent 50%,
-        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 30%), transparent 60%) 80%,
-        color-mix(in srgb, color-mix(in srgb, var(--accent), #ffffff 40%), transparent 40%) 100%);
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 30%), transparent 60%) 80%,
+        color-mix(in srgb, color-mix(in srgb, var(--accent), #000000 40%), transparent 40%) 100%);
 }
 
 .hero::after {
@@ -298,8 +301,11 @@ h3 {
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    filter: grayscale(1) contrast(1.1);
-    mix-blend-mode: multiply;
+    /* Image affichée avec ses vraies couleurs.
+       Pour un PORTRAIT façon Pixlo (noir et blanc teinté de l'accent),
+       ajoute ces deux lignes :
+       filter: grayscale(1) contrast(1.1);
+       mix-blend-mode: multiply; */
 }
 
 /* Repère affiché tant qu'il n'y a pas de photo */
@@ -396,7 +402,7 @@ h3 {
     width: 0.35rem;
     height: 0.35rem;
     border-radius: 50%;
-    background-color: var(--accent);
+    background-color: var(--accent-vif);
 }
 
 /* Grand titre de section */
